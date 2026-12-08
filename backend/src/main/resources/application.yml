@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: springboot-python-integration
+  jackson:
+    default-property-inclusion: non_null
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} [req=%X{requestId:-}] - %msg%n"
+
+python:
+  # Python 解释器必须使用绝对路径，不要依赖 PATH 环境变量
+  executable: ${PYTHON_EXECUTABLE:C:/Python315/python.exe}
+  # 脚本目录：相对路径会依次按「工作目录 → jar 所在目录」解析
+  scripts-dir: ${PYTHON_SCRIPTS_DIR:../python/scripts}
+  process:
+    # 方式一：ProcessBuilder 单次调用的超时时间
+    timeout: 30s
+  service:
+    # 方式二：Python FastAPI 服务地址
+    base-url: ${PYTHON_SERVICE_BASE_URL:http://127.0.0.1:8000}
+    connect-timeout: 2s
+    read-timeout: 15s
+  task:
+    # 方式三：内置线程池任务队列
+    core-pool-size: 2
+    max-pool-size: 4
+    queue-capacity: 100
+    max-attempts: 3
+    retry-backoff: 200ms

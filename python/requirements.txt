@@ -1,0 +1,4 @@
+# Python 计算服务依赖（已锁定版本，避免环境差异）
+fastapi==0.165.2
+uvicorn==0.56.0
+pydantic==2.14.4
